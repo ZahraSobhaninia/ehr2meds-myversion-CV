@@ -14,6 +14,30 @@ EHR2MEDS is a tool that formats dumps of Electronic Health Records (EHR) and con
    ```bash
    python -m ehr2meds.PREMEDS.azure premeds <compute> -c <config_path>
    ```
+   ## For myself
+   You should run it from first folder of ehr2meds, plus:
+   export PYTHONPATH=$(pwd)
+   echo $PYTHONPATH
+
+   python -m ehr2meds.PREMEDS.main_azure \
+  --config ehr2meds/PREMEDS/configs/MEDS_local.yaml
+
+
+
+   for meds
+
+   source /Users/gkc492/MyCodes/.venv/bin/activate
+   pip install -e .
+   
+   gkc492@SCI1029314 ehr2meds % bash ehr2meds/MEDS/MEDS_transform/run.sh \
+    outputs/preMEDS \
+    ehr2meds/MEDS/MEDS_transform/configs/extract_SP.yaml \
+    ehr2meds/MEDS/MEDS_transform/configs/event_configs.yaml \
+    outputs/MEDS
+
+
+
+  python -m ehr2meds.MEDS.MEDS_transform.run --config ehr2meds/ehr2meds/MEDS/MEDS_transform/configs/run.yaml
 
    example:
 

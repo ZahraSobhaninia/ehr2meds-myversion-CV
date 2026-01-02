@@ -55,3 +55,6 @@ def generate_timestamps(birthdates, deathdates, n=1000):
     ]
     timestamps = pd.to_datetime(random_timestamps, unit="s")
     return timestamps
+
+def generate_sks(n,codes):
+    return [random.choice(codes) for _ in range(n)]

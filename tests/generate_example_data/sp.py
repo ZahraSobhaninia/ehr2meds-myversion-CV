@@ -6,6 +6,7 @@ from tests.generate_example_data.helpers import (
     generate_cpr_hash,
     generate_medical_code,
     generate_timestamps,
+    generate_sks,
 )
 
 from tests.generate_example_data.constants import (
@@ -24,6 +25,7 @@ from tests.generate_example_data.constants import (
     LAB_SENSITIVITIES,
     LAB_ORGANISMS,
     LAB_RESULTS,
+    SKS_CODES,
 )
 from ehr2meds.PREMEDS.preprocessing.constants import ADMISSION_IND
 
@@ -311,3 +313,19 @@ def generate_patients_info(n_patients):
             "Køn": genders,
         }
     )
+def generate_sks_records(save_dir, hashes, birthdates, deathdates, seed=0):
+    total = len(hashes)
+    random.seed(seed)
+
+    timestamps = pd.Series(generate_timestamps(birthdates, deathdates, total))
+    birth_series = pd.to_datetime(birthdates)
+
+    df = pd.DataFrame({
+        "CPR_hash": hashes,
+        "SKS": generate_sks(total, SKS_CODES),
+        "Timestamp": timestamps,
+        "age": timestamps.subtract(birth_series).dt.days // 365
+    })
+
+    df.to_parquet(f"{save_dir}/CPMI_SKS.parquet", index=False)
+    

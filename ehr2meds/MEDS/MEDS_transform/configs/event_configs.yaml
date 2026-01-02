@@ -5,26 +5,47 @@ subject:
   dob:
     code: 
       - DOB
-    time: col(BIRTHDATE)
+    time: col(birthdate)
+    time_format: "%Y-%m-%d"
   dod:
     code: 
       - DOD
-    time: col(DEATHDATE)
+    time: col(deathdate)
+    time_format: "%Y-%m-%d"
   gender:
     code:
       - "GENDER"
-      - col(GENDER)
+      - col(gender)
     time: null    
+# admissions:
+#   admission:
+#     code:
+#       - ADMISSION
+#     time: col(admission)
+#     time_format: "%Y-%m-%d %H:%M:%S"
+#   discharge:
+#     code:
+#       - DISCHARGE
+#     time: col(discharge)
+#     time_format: "%Y-%m-%d %H:%M:%S"
+
 admissions:
   admission:
     code:
-      - ADMISSION
-    time: col(admission)
+      - ADMISSION_ADT
+    time: col(timestamp)
     time_format: "%Y-%m-%d %H:%M:%S"
-  discharge:
+
+  move:
     code:
-      - DISCHARGE
-    time: col(discharge)
+      - MOVE_ADT
+    time: col(timestamp)
+    time_format: "%Y-%m-%d %H:%M:%S"
+
+  afsnit:
+    code:
+      - "^AFSNIT_ADT/"
+    time: col(timestamp)
     time_format: "%Y-%m-%d %H:%M:%S"
 
 diagnosis:
@@ -47,14 +68,26 @@ procedure:
       - col(code)
     time: col(timestamp)
     time_format: "%Y-%m-%d %H:%M:%S"
-    _metadata:
-      procedure:
-        description: "description"
+    
+    # _metadata:
+    #   procedure:
+    #     description: "description"
 
-labtest:
-  labtest:
+PlannedSurgery:
+  PlannedSurgery:
     code:
       - col(code)
     time: col(timestamp)
     time_format: "%Y-%m-%d %H:%M:%S"
-    numeric_value: col(numeric_value)
+      # _metadata:
+      #   procedure:
+      #     description: "Planned surgical procedures"
+
+# labtest:
+#   labtest:
+#     code:
+#       - col(code)
+#     time: col(timestamp)
+#     time_format: "%Y-%m-%d %H:%M:%S"
+#     numeric_value: col(numeric_value)
+
